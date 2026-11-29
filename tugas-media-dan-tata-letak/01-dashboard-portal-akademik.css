@@ -1,0 +1,235 @@
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #f7f6f2;
+  color: #112040;
+  line-height: 1.5;
+  padding: 12px;
+}
+
+.portal-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #e6e3da;
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 8px 24px rgba(17, 32, 64, 0.06);
+}
+
+/* ==========================================================================
+   1. Header Flexbox (justify-content: space-between)
+   ========================================================================== */
+.portal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background-color: #112040;
+  color: #ffffff;
+  padding: 16px 24px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.portal-header__logo {
+  color: #e07a2f;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.portal-header__menu {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.portal-header__link {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.portal-header__link:hover,
+.portal-header__link--active {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   2. Macro Layout Grid (Mobile-First -> @media (min-width: 768px))
+   ========================================================================== */
+.portal-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  .portal-shell {
+    padding: 16px;
+  }
+
+  .portal-body {
+    grid-template-columns: 250px 1fr;
+    align-items: stretch;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: #23335a;
+  color: #e2e8f0;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sidebar__label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  color: #e09b5b;
+  margin-bottom: 14px;
+}
+
+.sidebar__nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar__item {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar__item:hover,
+.sidebar__item--active {
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.sidebar__profile {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 14px;
+}
+
+.sidebar__student-name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.sidebar__student-meta {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+/* Main Content */
+.main-content {
+  min-width: 0;
+  background-color: #f1efe9;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.main-content__header {
+  margin-bottom: 18px;
+}
+
+.main-content__label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  color: #a65c1d;
+  margin-bottom: 4px;
+}
+
+.main-content__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #112040;
+}
+
+/* ==========================================================================
+   3. Micro Grid Kartu (repeat(auto-fit, minmax(280px, 1fr)))
+   ========================================================================== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background-color: #ffffff;
+  border: 1px solid #e4e1d8;
+  border-radius: 12px;
+  padding: 22px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(17, 32, 64, 0.08);
+}
+
+.stat-card__label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.stat-card__label--primary {
+  color: #2563eb;
+}
+
+.stat-card__value {
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: #112040;
+  line-height: 1.15;
+  margin: 12px 0;
+}
+
+.stat-card__note {
+  font-size: 0.85rem;
+  color: #64748b;
+  padding-top: 12px;
+  border-top: 1px solid #f1efe9;
+}

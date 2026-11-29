@@ -1,0 +1,108 @@
+/* ==========================================================================
+   1. Base
+   ========================================================================== */
+body {
+  background-color: #f4f5f7;
+  color: #1e293b;
+}
+
+/* ==========================================================================
+   2. Navbar Flexbox Murni (Vertikal di Ponsel, Horizontal >= 768px)
+   ========================================================================== */
+.journal-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #112040;
+  padding: 16px 24px;
+}
+
+.journal-nav__brand {
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.journal-nav__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.journal-nav__link {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.journal-nav__link:hover,
+.journal-nav__link--active {
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   3. Grid Multi-Kolom Responsif
+      - Ponsel  (< 768px) : 1 kolom
+      - Tablet  (>= 768px): 200px 1fr, kolom kanan turun (grid-column: 1 / -1)
+      - Desktop (>= 992px): 200px 1fr 220px
+   ========================================================================== */
+.journal-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  max-width: 1320px;
+  margin: 24px auto;
+  padding: 0 16px;
+  align-items: start;
+}
+
+.journal-main {
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .journal-nav {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .journal-nav__menu {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .journal-layout {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .journal-aside {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 992px) {
+  .journal-layout {
+    grid-template-columns: 200px 1fr 220px;
+  }
+
+  .journal-aside {
+    grid-column: auto;
+  }
+}
+
+/* ==========================================================================
+   4. Grid Kartu Artikel dengan repeat(auto-fit, minmax())
+   ========================================================================== */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}

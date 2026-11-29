@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Jurnal Ilmiah Multi-Kolom — Modul 04</title>
+
+  <!-- Bootstrap 5 via CDN lengkap dengan integrity -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="./04-tugas-tata-letak.css">
+</head>
+<body>
+  <!-- Navbar Flexbox murni: vertikal di ponsel, horizontal di layar lebih lebar -->
+  <header class="journal-nav">
+    <a href="#" class="journal-nav__brand">Jurnal Informatika Nusantara</a>
+    <nav aria-label="Navigasi portal jurnal">
+      <ul class="journal-nav__menu">
+        <li><a href="#" class="journal-nav__link journal-nav__link--active">Beranda</a></li>
+        <li><a href="#" class="journal-nav__link">Arsip Edisi</a></li>
+        <li><a href="#" class="journal-nav__link">Panduan Penulis</a></li>
+        <li><a href="#" class="journal-nav__link">Dewan Redaksi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Layout Multi-Kolom: 1 kolom (ponsel) -> 200px 1fr + kanan turun (tablet) -> 200px 1fr 220px (>= 992px) -->
+  <div class="journal-layout">
+    <!-- Kolom Kiri (200px) -->
+    <aside class="journal-sidebar bg-white border rounded-3 p-3 shadow-sm">
+      <h2 class="h6 fw-bold text-uppercase text-secondary border-bottom pb-2 mb-3">Bidang Kajian</h2>
+      <ul class="list-group list-group-flush small">
+        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+          Rekayasa Web
+          <span class="badge bg-primary rounded-pill">12</span>
+        </li>
+        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+          Kecerdasan Buatan
+          <span class="badge bg-secondary rounded-pill">9</span>
+        </li>
+        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+          Keamanan Siber
+          <span class="badge bg-secondary rounded-pill">7</span>
+        </li>
+        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+          Basis Data
+          <span class="badge bg-secondary rounded-pill">6</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Kolom Tengah (1fr) -->
+    <main class="journal-main">
+      <div class="bg-white border rounded-3 p-4 shadow-sm mb-3">
+        <span class="badge bg-primary-subtle text-primary mb-2">Vol. 8, No. 2 &bull; 2026</span>
+        <h1 class="h4 fw-bold mb-1">Artikel Ilmiah Terbitan Terbaru</h1>
+        <p class="text-muted small mb-0">
+          Kumpulan publikasi peer-reviewed di bidang pemrograman web, arsitektur perangkat lunak, dan sistem informasi.
+        </p>
+      </div>
+
+      <!-- Grid Kartu Artikel menggunakan repeat(auto-fit, minmax()) -->
+      <section class="articles-grid" aria-label="Daftar artikel ilmiah">
+        <article class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <span class="badge bg-primary align-self-start mb-2">Rekayasa Web</span>
+            <h2 class="h6 card-title fw-bold">Evaluasi Performa CSS Grid dan Flexbox pada Antarmuka Akademik</h2>
+            <p class="card-text small text-muted flex-grow-1">
+              Analisis perbandingan waktu render dan stabilitas tata letak (CLS) pada portal kampus lintas perangkat.
+            </p>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <small class="text-secondary">R. Pratama dkk.</small>
+              <a href="#" class="btn btn-outline-primary btn-sm">Baca PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <span class="badge bg-success align-self-start mb-2">Media Digital</span>
+            <h2 class="h6 card-title fw-bold">Optimasi Pengiriman Aset WebP Adaptif pada Jaringan Seluler</h2>
+            <p class="card-text small text-muted flex-grow-1">
+              Studi pengurangan beban transfer data hingga 58% melalui kombinasi elemen picture dan kompresi adaptif.
+            </p>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <small class="text-secondary">N. Hidayah, A. Putra</small>
+              <a href="#" class="btn btn-outline-primary btn-sm">Baca PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <span class="badge bg-warning text-dark align-self-start mb-2">Keamanan Siber</span>
+            <h2 class="h6 card-title fw-bold">Penerapan Subresource Integrity untuk Keamanan Aset CDN</h2>
+            <p class="card-text small text-muted flex-grow-1">
+              Mitigasi risiko supply-chain attack pada aplikasi web modern menggunakan verifikasi hash kriptografis SRI.
+            </p>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <small class="text-secondary">D. Saputra</small>
+              <a href="#" class="btn btn-outline-primary btn-sm">Baca PDF</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card h-100 shadow-sm border-0">
+          <div class="card-body d-flex flex-column">
+            <span class="badge bg-info text-dark align-self-start mb-2">Aksesibilitas</span>
+            <h2 class="h6 card-title fw-bold">Audit Semantik HTML5 pada Portal Jurnal Perguruan Tinggi</h2>
+            <p class="card-text small text-muted flex-grow-1">
+              Pemetaan kepatuhan WCAG 2.2 terhadap struktur landmark, kontras warna, dan navigasi keyboard.
+            </p>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <small class="text-secondary">S. Rahmawati dkk.</small>
+              <a href="#" class="btn btn-outline-primary btn-sm">Baca PDF</a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Kolom Kanan (220px di >= 992px; turun ke bawah di tablet) -->
+    <aside class="journal-aside bg-white border rounded-3 p-3 shadow-sm">
+      <h2 class="h6 fw-bold text-uppercase text-secondary border-bottom pb-2 mb-3">Info Publikasi</h2>
+      <div class="mb-3">
+        <p class="small fw-semibold mb-1">Call for Papers</p>
+        <p class="small text-muted mb-2">
+          Penerimaan naskah Vol. 9 No. 1 dibuka hingga 15 Januari 2027.
+        </p>
+        <a href="#" class="btn btn-primary btn-sm w-100">Kirim Naskah</a>
+      </div>
+      <div class="border-top pt-3 small text-muted">
+        <p class="mb-1"><strong>ISSN Online:</strong> 2715-8420</p>
+        <p class="mb-1"><strong>Akreditasi:</strong> SINTA 2</p>
+        <p class="mb-0"><strong>Terbit:</strong> April &amp; Oktober</p>
+      </div>
+    </aside>
+  </div>
+</body>
+</html>

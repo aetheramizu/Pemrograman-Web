@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Portal Akademik</title>
+  <link rel="stylesheet" href="./01-dashboard-portal-akademik.css">
+</head>
+<body>
+  <div class="portal-shell">
+    <!-- Header Flexbox: logo kiri, menu kanan (justify-content: space-between) -->
+    <header class="portal-header">
+      <a href="#" class="portal-header__logo">Portal</a>
+      <nav aria-label="Navigasi utama">
+        <ul class="portal-header__menu">
+          <li><a href="#" class="portal-header__link portal-header__link--active">Beranda</a></li>
+          <li><a href="#" class="portal-header__link">KHS</a></li>
+          <li><a href="#" class="portal-header__link">Profil</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Layout Grid: 1 kolom di ponsel, 250px + 1fr mulai 768px -->
+    <div class="portal-body">
+      <aside class="sidebar">
+        <p class="sidebar__label">sidebar</p>
+        <nav aria-label="Menu samping">
+          <ul class="sidebar__nav">
+            <li><a href="#" class="sidebar__item sidebar__item--active">Ringkasan Akademik</a></li>
+            <li><a href="#" class="sidebar__item">Jadwal Perkuliahan</a></li>
+            <li><a href="#" class="sidebar__item">Kartu Rencana Studi</a></li>
+            <li><a href="#" class="sidebar__item">Transkrip Nilai</a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar__profile">
+          <p class="sidebar__student-name">Mohamad Alief Nauval Mohi</p>
+          <p class="sidebar__student-meta">NIM: D121241001</p>
+          <p class="sidebar__student-meta">Teknik Informatika</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="main-content__header">
+          <p class="main-content__label">main-content</p>
+          <h1 class="main-content__title">Ringkasan Akademik Semester Ganjil 2026/2027</h1>
+        </div>
+
+        <!-- Grid kartu otomatis dengan repeat(auto-fit, minmax(280px, 1fr)) -->
+        <section class="cards-grid" aria-label="Ringkasan statistik akademik">
+          <article class="stat-card">
+            <p class="stat-card__label stat-card__label--primary">IPK</p>
+            <p class="stat-card__value">3.85</p>
+            <p class="stat-card__note">Predikat Dengan Pujian &bull; Semester 5</p>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-card__label">Total SKS</p>
+            <p class="stat-card__value">84 SKS</p>
+            <p class="stat-card__note">20 SKS aktif pada semester berjalan</p>
+          </article>
+
+          <article class="stat-card">
+            <p class="stat-card__label">Status UKT</p>
+            <p class="stat-card__value">Lunas</p>
+            <p class="stat-card__note">Status mahasiswa aktif &amp; KRS disetujui</p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemutar Media Kuliah Responsif — Modul 03</title>
+  <link rel="stylesheet" href="./03-tugas-media-dan-css.css">
+</head>
+<body>
+  <main class="page">
+    <!-- Kartu BEM terpusat dengan bayangan, sudut melengkung, dan transisi hover -->
+    <article class="media-card">
+      <!-- Elemen <picture> dengan dua <source> WebP responsif + fallback <img> -->
+      <picture class="media-card__picture">
+        <source media="(min-width: 768px)" srcset="./assets/banner-desktop.webp" type="image/webp">
+        <source media="(max-width: 767px)" srcset="./assets/banner-mobile.webp" type="image/webp">
+        <img
+          class="media-card__banner"
+          src="./assets/poster.png"
+          alt="Banner materi kuliah Rekayasa Media Digital dan Dasar CSS"
+          width="960"
+          height="360"
+        >
+      </picture>
+
+      <div class="media-card__body">
+        <span class="media-card__tag">MODUL 03 &bull; PEMROGRAMAN WEB</span>
+        <h1 class="media-card__title">Pemutar Media Kuliah Responsif</h1>
+
+        <!-- Deskripsi standar dengan kelas BEM dasar -->
+        <p class="media-card__description">
+          Materi perkuliahan ini membahas optimasi gambar adaptif menggunakan elemen
+          <code>&lt;picture&gt;</code> berformat WebP, pemutaran video lintas browser dengan
+          format cadangan, serta penataan komponen modular berbasis metodologi BEM.
+        </p>
+
+        <!-- Kelas status menimpa gaya deskripsi melalui spesifisitas CSS (tanpa !important) -->
+        <p class="media-card__description status-aktif">
+          Status Materi: Tersedia &mdash; Rekaman kuliah pekan ini siap diputar dalam format
+          WebM dan MP4 untuk seluruh peserta kelas.
+        </p>
+
+        <!-- Elemen <video> dengan atribut poster dan dua format cadangan -->
+        <div class="media-card__player">
+          <video
+            class="media-card__video"
+            controls
+            preload="metadata"
+            poster="./assets/poster.png"
+          >
+            <source src="./assets/kuliah.webm" type="video/webm">
+            <source src="./assets/kuliah.mp4" type="video/mp4">
+            Browser Anda tidak mendukung pemutaran video HTML5. Silakan
+            <a href="./assets/kuliah.mp4">unduh video materi (MP4)</a>.
+          </video>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
