@@ -10,6 +10,8 @@ Repository ini berisi kumpulan tugas dan proyek mata kuliah Pemrograman Web.
 | --- | --- | --- |
 | `modul-handson-pemrograman-website-main/` | Modul Hands-On (Minggu 1–11) | Kumpulan latihan praktikum bertahap mulai dari fondasi semantik HTML5, CSS modern (Grid, Flexbox, Bootstrap), pemrograman server-side PHP & PDO, perancangan basis data relasional (SQL), interaktivitas JavaScript & manipulasi DOM, hingga HTML5 Canvas dan aplikasi berbasis React + Vite. |
 | `Partisipasi (Terpadu Minggu 4-5)/` | Tugas Terpadu (Minggu 4–6) | Proyek integrasi tiga tahap: perbaikan tata letak dashboard akademik responsif (HTML & CSS Grid/Flexbox), refactoring dan pengamanan aplikasi pendaftaran seminar berbasis OOP PHP, serta perancangan skema basis data relasional laboratorium beserta dokumentasi dan tangkapan layar pengujian. |
+| `tugas-media-dan-tata-letak/` | Tugas Media & Tata Letak (Modul 03–04) | Implementasi dashboard portal akademik, optimasi media digital (WebP, video MP4/WebM), dan tata letak responsif CSS Grid/Flexbox. |
+| `tugas-proyek-elibrary/` | Tugas Proyek E-Library (Modul 05–07) | Sistem E-Library Kampus terpadu (parameter NIM `D121241001`: entitas `denda`, batas 3 buku aktif, pencarian judul `LIKE`): perancangan database 3NF & ERD, skrip ekspor phpMyAdmin `db_elib_D121241001` dengan akun hak terbatas `elib_1001`, aplikasi PHP 8 PDO aman (PSR-12, CSRF, `match`, `htmlspecialchars`), tangkapan layar pengujian, serta jawaban 9 pertanyaan konseptual. |
 
 ## Menjalankan
 
